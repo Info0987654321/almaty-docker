@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'v1.0.1'
+        description: 'Версия образа (например, v1.0.1)'
         required: true
         default: 'v1.0.1'
 
@@ -17,17 +17,10 @@ jobs:
 
     steps:
       - name: Подготовка apps.json
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
-          cat << 'JSON' > apps.json
-          [
-            {"url": "https://github.com/frappe/erpnext.git", "branch": "version-16"},
-            {"url": "https://github.com/frappe/hrms.git", "branch": "version-16"},
-            {"url": "https://github.com/frappe/healthcare.git", "branch": "version-16"},
-            {"url": "https://${{ secrets.GH_PAT }}@github.com/Info0987654321/AlmatyHealthcare.git", "branch": "version-16"},
-            {"url": "https://${{ secrets.GH_PAT }}@github.com/Info0987654321/kz_accounting.git", "branch": "version-16"},
-            {"url": "https://${{ secrets.GH_PAT }}@github.com/Info0987654321/almaty_translations.git", "branch": "main"}
-          ]
-          JSON
+          python3 -c 'import json, os; tok=os.environ["GH_PAT"]; h="github.com"; open("apps.json","w").write(json.dumps([{"url":f"https://{h}/frappe/erpnext.git","branch":"version-16"},{"url":f"https://{h}/frappe/hrms.git","branch":"version-16"},{"url":f"https://{h}/frappe/healthcare.git","branch":"version-16"},{"url":f"https://{tok}@{h}/Info0987654321/AlmatyHealthcare.git","branch":"version-16"},{"url":f"https://{tok}@{h}/Info0987654321/kz_accounting.git","branch":"version-16"},{"url":f"https://{tok}@{h}/Info0987654321/almaty_translations.git","branch":"main"}]))'
 
       - name: Клонирование frappe_docker
         run: git clone --depth 1 https://github.com/frappe/frappe_docker.git
