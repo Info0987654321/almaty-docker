@@ -52,6 +52,7 @@ jobs:
             ghcr.io/info0987654321/almaty-healthcare:${{ github.event.inputs.tag }}
             ghcr.io/info0987654321/almaty-healthcare:latest
           build-args: |
+            FRAPPE_PATH=https://github.com/frappe/frappe.git
             FRAPPE_BRANCH=version-16
           secrets: |
             apps_json=./apps.json
