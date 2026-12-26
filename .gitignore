@@ -1,0 +1,7 @@
+.env
+orthanc/db/
+orthanc/storage/
+__pycache__/
+*.pyc
+*.dcm
+*.log

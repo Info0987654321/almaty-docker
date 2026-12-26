@@ -1,0 +1,24 @@
+services:
+  orthanc:
+    image: orthancteam/orthanc:latest
+    container_name: almaty_orthanc
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      - OHIF_PLUGIN_ENABLED=true
+      - STONE_WEB_VIEWER_PLUGIN_ENABLED=true
+      - ORTHANC__NAME=${CLINIC_NAME} PACS
+      - ORTHANC__REGISTERED_USERS={"${ORTHANC_USER}":"${ORTHANC_PASSWORD}"}
+    ports:
+      - "127.0.0.1:8042:8042"
+      - "4242:4242"
+    volumes:
+      - ./config/orthanc.json:/etc/orthanc/orthanc.json:ro
+      - ./scripts/frappe_webhook.py:/etc/orthanc/scripts/frappe_webhook.py:ro
+      - ./storage:/var/lib/orthanc/db
+      - ./db:/var/lib/orthanc/index
+    deploy:
+      resources:
+        limits:
+          memory: 768M

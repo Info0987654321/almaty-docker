@@ -1,0 +1,22 @@
+services:
+  senaite:
+    image: senaite/senaite:2.x
+    container_name: almaty_senaite
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - senaite_data:/data
+      - ./locales:/home/senaite/senaitelims/src/senaite.core/src/senaite/core/locales
+      - ./languages.py:/home/senaite/senaitelims/eggs/cp27mu/plone.i18n-4.0.7-py2.7.egg/plone/i18n/locales/languages.py
+    environment:
+      - SITE=senaite
+      - ADMIN_USER=${SENAITE_USER}
+      - ADMIN_PASSWORD=${SENAITE_PASSWORD}
+    mem_limit: 2500m
+    memswap_limit: 4000m
+
+volumes:
+  senaite_data:

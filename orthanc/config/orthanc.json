@@ -1,0 +1,29 @@
+{
+  "Name": "Almaty Hospital PACS",
+  "StorageDirectory": "/var/lib/orthanc/db",
+  "IndexDirectory": "/var/lib/orthanc/index",
+  "RemoteAccessAllowed": true,
+  "AuthenticationEnabled": true,
+  "RegisteredUsers": {
+    "pacs_admin": "ChangeThisStrongPassword!"
+  },
+  "DicomAet": "ALMATY_PACS",
+  "DicomPort": 4242,
+  "HttpPort": 8042,
+  "HttpServerEnabled": true,
+  "DicomServerEnabled": true,
+  "DicomCheckCalledAet": false,
+  "DicomWeb": {
+    "Enable": true,
+    "Root": "/dicom-web/",
+    "EnableWado": true,
+    "WadoRoot": "/wado",
+    "Ssl": false
+  },
+  "OHIF": {
+    "Enable": true,
+    "DataSource": "dicom-web"
+  },
+  "PythonScript": "/etc/orthanc/scripts/frappe_webhook.py",
+  "PythonVerbose": false
+}
