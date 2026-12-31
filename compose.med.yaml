@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026, Almaty Healthcare (https://healthcare.almaty.one)
+
+services:
+  senaite:
+    image: senaite/senaite:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - senaite-data:/data
+
+  orthanc:
+    image: orthancteam/orthanc:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8042:8042"
+      - "4242:4242"
+    environment:
+      ORTHANC__NAME: "Almaty Healthcare PACS"
+      ORTHANC__ORTHANC_EXPLORER_2__IS_DEFAULT_ORTHANC_UI: "true"
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"admin": "${ADMIN_PASSWORD}"}'
+    volumes:
+      - orthanc-db:/var/lib/orthanc/db
+
+volumes:
+  senaite-data:
+  orthanc-db:
