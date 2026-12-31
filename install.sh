@@ -17,7 +17,8 @@ if [ ! -f .env ]; then
   sed -i "s|PACS_URL=.*|PACS_URL=https://pacs.$BASE_DOMAIN|g" .env
   sed -i "s|SENAITE_PUBLIC_URL=.*|SENAITE_PUBLIC_URL=https://lis.$BASE_DOMAIN|g" .env
   sed -i "s|ORTHANC_PASSWORD=.*|ORTHANC_PASSWORD=$SYS_PASS|g" .env
-  sed -i "s|SENAITE_PASSWORD=.*|SENAITE_PASSWORD=$SYS_PASS|g" .env
+  sed -i "s|SENAITE_PASSWORD=$SYS_PASS
+  sed -i "s|DB_PASSWORD=.*|DB_PASSWORD=$SYS_PASS|g" .env
 fi
 
 source .env
