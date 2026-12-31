@@ -24,7 +24,7 @@
 Подключитесь к серверу по SSH и выполните:
 
 ```bash
-git clone --depth 1 https://github.com ~/clinic
+git clone --depth 1 https://github.com/Info0987654321/almaty-docker.git ~/clinic
 cd ~/clinic
 sudo ./install.sh
 ```

@@ -22,7 +22,7 @@ fi
 
 source .env
 BASE_DOMAIN=$(echo "$FRAPPE_URL" | sed -E 's|https?://healthcare\.||')
-[ ! -d "frappe_docker" ] && git clone --depth 1 https://github.com
+[ ! -d "frappe_docker" ] && git clone --depth 1 https://github.com/frappe/frappe_docker.git
 
 docker compose -f frappe_docker/compose.yaml -f frappe_docker/overrides/compose.mariadb.yaml -f frappe_docker/overrides/compose.redis.yaml --env-file .env up -d
 sleep 30
