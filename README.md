@@ -48,7 +48,7 @@ docker compose -f frappe_docker/compose.yaml exec backend bench --site all migra
 ---
 
 ## Лицензия и авторские права
-* **Правообладатель:** Almaty Healthcare (https://almaty.one)
+* **Правообладатель:** Almaty Healthcare (https://healthcare.almaty.one)
 * **Лицензия:** GNU General Public License v3.0 (GPL-3.0) — https://gnu.org. Вы можете свободно скачивать, устанавливать и использовать систему бесплатно в любых медицинских организациях. При распространении или модификации кода обязательно сохранение авторства правообладателя и условий лицензии GPL-3.0.
 
 ## Использование бренда и логотипа
