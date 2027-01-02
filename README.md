@@ -67,3 +67,12 @@ docker compose -f frappe_docker/compose.yaml exec backend bench --site all migra
 **Контакты:**
 * Сайт: [https://healthcare.almaty.one](https://healthcare.almaty.one)
 * Email: `info@almaty.one`
+## Интерфейс системы
+### МИС + ERP (Almaty Healthcare)
+<img width="1909" height="926" alt="healthcare1" src="https://github.com/user-attachments/assets/3c34932d-cc65-43c3-b20b-835a9817f0ec" />
+<img width="1910" height="923" alt="healthcare2" src="https://github.com/user-attachments/assets/844ca424-430b-45b1-8c98-dfafb0b8523e" />
+<img width="1912" height="907" alt="healthcare3" src="https://github.com/user-attachments/assets/1cb5dad9-5a08-4416-9bf2-680b3c1ae83a" />
+### Лаборатория SENAITE LIS
+<img width="1920" height="920" alt="lis" src="https://github.com/user-attachments/assets/e5ea954a-2275-465b-ad51-2c53251ec9b3" />
+### Архив снимков Orthanc PACS
+<img width="1920" height="923" alt="pacs" src="https://github.com/user-attachments/assets/eba9d18f-c0ba-4f83-91c5-c3119b686d39" />
